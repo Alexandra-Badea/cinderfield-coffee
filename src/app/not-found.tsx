@@ -32,7 +32,7 @@ export default function NotFound() {
           <span aria-hidden="true">4</span>
         </h1>
         <h2 className="mt-4 animate-rise text-4xl [animation-delay:.15s] sm:text-5xl">
-          This page has <em>gone cold</em>
+          This page has gone cold
         </h2>
         <p className="mx-auto mt-4 max-w-md animate-rise text-lg text-roast [animation-delay:.25s]">
           The link may be old, or the address has a typo. While we brew a fresh one, here&apos;s where people usually go next.

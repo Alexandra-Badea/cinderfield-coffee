@@ -38,7 +38,7 @@ export default async function SubscriptionsPage() {
         <div className="max-w-3xl animate-rise">
           <p className="eyebrow">Subscriptions</p>
           <h1 className="mt-4 text-[2.6rem] leading-[1.04] sm:text-6xl">
-            Fresh coffee, <em className="font-normal text-ember">on repeat.</em>
+            Fresh coffee, on repeat.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-roast">
             Any coffee from the shop, roasted for you and posted every two or four weeks, so you never open an empty bag on a Monday morning.

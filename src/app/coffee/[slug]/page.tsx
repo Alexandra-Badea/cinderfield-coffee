@@ -10,7 +10,7 @@ import { ReviewForm } from "@/components/review-form";
 import { Stars } from "@/components/stars";
 import { recipe } from "@/lib/brew";
 import { getProduct, getProducts, getRatings, getReviews } from "@/lib/catalog";
-import { grinds, hasSupabase, shipping, shop, siteUrl } from "@/lib/config";
+import { grinds, hasSupabase, reviewsAreSamples, shipping, shop, siteUrl } from "@/lib/config";
 import { formatGBP } from "@/lib/pricing";
 
 type Params = Promise<{ slug: string }>;
@@ -107,7 +107,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
           <h1 className="mt-3 text-5xl leading-[1.02] md:text-6xl">{product.name}</h1>
           {rating && (
             <a href="#reviews" className="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-espresso">
-              <Stars rating={rating.average} size="md" /> {rating.average.toFixed(1)} · {rating.count} review{rating.count === 1 ? "" : "s"}
+              <Stars rating={rating.average} size="md" /> {rating.average.toFixed(1)} · {rating.count} {reviewsAreSamples ? "sample " : ""}review{rating.count === 1 ? "" : "s"}
             </a>
           )}
           <p className="mt-5 text-xl text-roast">{product.tagline}</p>
@@ -187,7 +187,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
                 <span className="font-display text-6xl">{rating.average.toFixed(1)}</span>
                 <span>
                   <Stars rating={rating.average} size="md" />
-                  <span className="mt-1 block text-sm text-muted">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
+                  <span className="mt-1 block text-sm text-muted">{rating.count} {reviewsAreSamples ? "sample " : ""}review{rating.count === 1 ? "" : "s"}</span>
                 </span>
               </p>
               <ul className="mt-6 space-y-1.5" aria-label="Rating breakdown">

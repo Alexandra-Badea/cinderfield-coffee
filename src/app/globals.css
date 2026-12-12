@@ -113,8 +113,8 @@
     letter-spacing: -0.02em;
     font-stretch: 100%;
   }
-  /* an italic serif word inside a heading, for warmth */
-  :is(h1, h2, h3, .display) em {
+  /* the one italic serif phrase, in the hero */
+  .accent {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
@@ -142,12 +142,11 @@
     max-width: 78rem;
     padding-inline: max(1.25rem, env(safe-area-inset-left));
   }
+  /* a quiet line above a heading: sentence case, in the text colour, not the accent */
   .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-ember);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-muted);
   }
   .display {
     font-family: var(--font-display);

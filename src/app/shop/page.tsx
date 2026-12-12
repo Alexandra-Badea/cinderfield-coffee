@@ -18,8 +18,7 @@ export default function ShopPage({ searchParams }: { searchParams: SP }) {
   return (
     <div className="container-x pb-8 pt-12 md:pt-16">
       <header className="max-w-2xl">
-        <p className="eyebrow">The shop</p>
-        <h1 className="mt-3 text-5xl md:text-6xl">All our coffee</h1>
+        <h1 className="text-5xl md:text-6xl">All our coffee</h1>
         <p className="mt-4 text-lg text-roast">Every coffee is roasted to order on Tuesday. Pick a roast and a flavour, or search for an origin or tasting note.</p>
       </header>
       <Suspense fallback={<ShopSkeleton />}>
@@ -32,7 +31,7 @@ export default function ShopPage({ searchParams }: { searchParams: SP }) {
 function Chips({ label, options, query, k }: { label: string; options: { value: string; label: string }[]; query: ShopQuery; k: keyof ShopQuery }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 w-full text-xs font-semibold uppercase tracking-[0.12em] text-muted sm:w-auto">{label}</span>
+      <span className="mr-1 w-full text-sm font-medium text-muted sm:w-auto">{label}</span>
       {options.map((o) => {
         const on = query[k] === o.value;
         return (
