@@ -5,7 +5,7 @@ import { Stars } from "@/components/stars";
 import { Hero3D } from "@/components/three-d";
 import { buttonClass } from "@/components/ui/button";
 import { getProducts, getRatings, getReviews } from "@/lib/catalog";
-import { shop } from "@/lib/config";
+import { reviewsAreSamples, shop } from "@/lib/config";
 import { formatGBP } from "@/lib/pricing";
 
 const promises = ["Roasted Tuesday, posted Wednesday", `Free UK delivery over ${formatGBP(shop.freeShippingFrom)}`, "Home-compostable bags", "Change or cancel subscriptions anytime", "Above-Fairtrade prices for farmers"];
@@ -62,7 +62,7 @@ export default async function Home() {
             <h1 className="display words mt-6 text-[2.9rem] text-cream sm:text-7xl lg:text-[5.5rem] [@media(max-height:520px)]:text-5xl">
               <Words text="Roasted on Tuesday." />
               <span style={{ ["--i" as string]: 3 }}>
-                <em className="text-glow pr-1">In your cup</em>&nbsp;
+                <em className="accent text-glow pr-1">In your cup</em>&nbsp;
               </span>
               <Words text="by Friday." from={4} />
             </h1>
@@ -80,7 +80,7 @@ export default async function Home() {
             <div className="mt-6 flex animate-rise flex-wrap items-center gap-x-6 gap-y-2 text-sm text-cream/60 [animation-delay:.65s] sm:mt-8">
               {reviewCount > 0 && (
                 <span className="flex items-center gap-2">
-                  <Stars rating={average} /> {average.toFixed(1)} from {reviewCount} reviews
+                  <Stars rating={average} /> {average.toFixed(1)} from {reviewCount} {reviewsAreSamples ? "sample reviews" : "reviews"}
                 </span>
               )}
               <span className="flex items-center gap-2">
@@ -116,7 +116,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">This week&apos;s roasts</p>
             <h2 className="mt-3 text-4xl md:text-6xl">
-              The coffees <em>everyone</em> reorders
+              The coffees everyone reorders
             </h2>
           </div>
           <Link href="/shop" className="group inline-flex items-center gap-2 font-semibold">
@@ -135,9 +135,8 @@ export default async function Home() {
       {/* Flavour bento */}
       <section className="container-x pt-20 md:pt-28" aria-labelledby="flavour-title">
         <div className="reveal max-w-2xl">
-          <p className="eyebrow">Shop by taste</p>
-          <h2 id="flavour-title" className="mt-3 text-4xl md:text-6xl">
-            Pick a flavour, <em>we&apos;ll do the rest</em>
+          <h2 id="flavour-title" className="text-4xl md:text-6xl">
+            Pick a flavour, we&apos;ll do the rest
           </h2>
         </div>
         <div className="reveal mt-10 grid gap-4 md:grid-cols-4 md:grid-rows-2">
@@ -146,7 +145,7 @@ export default async function Home() {
             <div className="relative">
               <p className="eyebrow text-crema">Coffee finder</p>
               <p className="display mt-4 max-w-sm text-4xl md:text-5xl">
-                Not sure? <em className="text-glow">Thirty seconds</em> and we&apos;ll match you.
+                Not sure? Thirty seconds and we&apos;ll match you.
               </p>
             </div>
             <div className="relative mt-8 flex flex-wrap gap-2" aria-hidden="true">
@@ -186,7 +185,7 @@ export default async function Home() {
             <div>
               <p className="eyebrow text-crema">Subscriptions</p>
               <h2 className="mt-3 text-5xl md:text-7xl">
-                Never open an <em className="text-glow">empty bag</em> again
+                Never open an empty bag again
               </h2>
               <p className="mt-6 max-w-md text-lg text-cream/70">Any coffee, roasted for you every 2 or 4 weeks. Change or cancel anytime from your account.</p>
               <Link href="/subscriptions" className={buttonClass("primary", "lg", "mt-8")}>
@@ -218,7 +217,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">Our roastery</p>
             <h2 id="story-title" className="mt-3 text-4xl md:text-6xl">
-              From farm to your door <em>in 48 hours</em> of roasting
+              From farm to your door in 48 hours of roasting
             </h2>
           </div>
           <p className="text-lg text-roast md:pb-2">
@@ -249,14 +248,13 @@ export default async function Home() {
         <section className="pt-20 md:pt-28" aria-labelledby="reviews-title">
           <div className="container-x reveal flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Kind words</p>
-              <h2 id="reviews-title" className="mt-3 text-4xl md:text-6xl">
-                From people who <em>brew at home</em>
+              <h2 id="reviews-title" className="text-4xl md:text-6xl">
+                From people who brew at home
               </h2>
             </div>
             {reviewCount > 0 && (
               <p className="flex items-center gap-2 text-muted">
-                <Stars rating={average} size="md" /> <span className="font-semibold text-espresso">{average.toFixed(1)}</span> from {reviewCount} reviews
+                <Stars rating={average} size="md" /> <span className="font-semibold text-espresso">{average.toFixed(1)}</span> from {reviewCount} {reviewsAreSamples ? "sample reviews" : "reviews"}
               </p>
             )}
           </div>

@@ -24,6 +24,9 @@ export const isLive = hasSupabase && hasStripe && Boolean(supabaseSecret);
  */
 export const takesRealPayments = /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET_KEY ?? "");
 
+/** Until the shop takes real payments its reviews are the samples in src/data, so they're labelled as such. */
+export const reviewsAreSamples = !takesRealPayments;
+
 /** The public address, for links in emails, Stripe redirects and social previews. Vercel provides one automatically. */
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||

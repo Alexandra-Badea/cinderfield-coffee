@@ -26,12 +26,12 @@ async function Message({ searchParams }: { searchParams: SP }) {
   const failed = Boolean((await searchParams).error);
   return failed ? (
     <>
-      <h1 className="mt-8 text-5xl">That link <em>didn&apos;t work</em></h1>
+      <h1 className="mt-8 text-5xl">That link didn&apos;t work</h1>
       <p className="mx-auto mt-4 max-w-md text-lg text-roast">It may have been cut short by your email app. Reply to any of our emails with &ldquo;unsubscribe&rdquo; and we&apos;ll take you off the list by hand.</p>
     </>
   ) : (
     <>
-      <h1 className="mt-8 text-5xl">You&apos;re <em>unsubscribed</em></h1>
+      <h1 className="mt-8 text-5xl">You&apos;re unsubscribed</h1>
       <p className="mx-auto mt-4 max-w-md text-lg text-roast">You won&apos;t get our monthly email any more. If you change your mind, you can join again at the bottom of any page.</p>
     </>
   );

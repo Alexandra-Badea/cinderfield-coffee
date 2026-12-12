@@ -28,7 +28,7 @@ export function ProductCard({ product, rating, priority = false }: { product: Pr
       </Tilt>
       <div className="mt-4 flex items-start justify-between gap-3 px-1">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{product.origin}</p>
+          <p className="text-sm text-muted">{product.origin}</p>
           <h3 className="mt-1 text-xl leading-tight">
             <Link href={`/coffee/${product.slug}`} prefetch={priority} className="hover:text-ember">
               {product.name}

@@ -40,7 +40,7 @@ export function Footer() {
       <div className="container-x relative grid gap-14 pb-10 pt-16 md:pt-20 lg:grid-cols-[1.25fr_2fr]">
         <div className="min-w-0 max-w-sm">
           <p className="display text-4xl text-cream sm:text-5xl">
-            Fresh coffee, <em className="text-glow">every month.</em>
+            Fresh coffee, every month.
           </p>
           <p className="mt-4 text-cream/65">New single origins, small lots before they sell out, and nothing else. One email a month.</p>
           <div className="mt-6">
@@ -50,7 +50,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/45" style={{ fontFamily: "var(--font-sans)", fontStretch: "100%" }}>
+              <h2 className="text-sm font-medium text-cream/60" style={{ fontFamily: "var(--font-sans)", fontStretch: "100%" }}>
                 {col.title}
               </h2>
               <ul className="mt-4 space-y-2.5">

@@ -78,7 +78,7 @@ export default async function BrewGuidesPage() {
       <section className="container-x pb-12 pt-12 md:pt-20">
         <p className="eyebrow">Brew guides</p>
         <h1 className="mt-4 max-w-3xl text-[2.6rem] leading-[1.04] sm:text-6xl">
-          Better coffee at home is <em className="font-normal text-ember">mostly three things.</em>
+          Better coffee at home is mostly three things.
         </h1>
         <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
           {[
@@ -122,7 +122,7 @@ export default async function BrewGuidesPage() {
                   <div className="flex items-center gap-4">
                     <span className={`grid h-14 w-14 place-items-center rounded-2xl ${g.tint}`}><Icon className="h-6 w-6" aria-hidden="true" /></span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Guide {i + 1}</p>
+                      <p className="text-sm font-medium text-muted">Guide {i + 1}</p>
                       <h2 id={`${g.id}-title`} className="text-3xl md:text-4xl">{r.method}</h2>
                     </div>
                   </div>

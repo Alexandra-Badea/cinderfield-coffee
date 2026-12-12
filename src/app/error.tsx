@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       <StirredCup className="h-44 w-44 animate-float sm:h-56 sm:w-56" />
       <p className="eyebrow mt-8">Something went wrong</p>
       <h1 className="mt-3 text-5xl sm:text-6xl">
-        That one <em>boiled over</em>
+        That one boiled over
       </h1>
       <p className="mx-auto mt-4 max-w-md text-lg text-roast">
         This page didn&apos;t load properly. It&apos;s usually a blip: try again, and if it keeps happening, let us know.

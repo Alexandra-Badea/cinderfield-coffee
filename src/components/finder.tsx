@@ -196,7 +196,7 @@ function Result({ answers, matches, onRestart, headingRef }: { answers: Answers;
       <div className="text-center">
         <p className="eyebrow">Your match</p>
         <h2 ref={headingRef} tabIndex={-1} className="mt-3 text-4xl outline-none sm:text-5xl md:text-6xl">
-          Meet <em className="font-normal text-ember">{p.name}</em>
+          Meet {p.name}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-roast">{p.tagline}</p>
       </div>
