@@ -53,7 +53,8 @@ export default async function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-glow opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-glow" />
               </span>
-              Order by {roastWeek.cutoffDay} {roastWeek.cutoffTime} for this week&apos;s roast
+              <span className="min-[420px]:hidden">Order by {roastWeek.cutoffDay} {roastWeek.cutoffTime} for {roastWeek.roastDay}</span>
+              <span className="hidden min-[420px]:inline">Order by {roastWeek.cutoffDay} {roastWeek.cutoffTime} for this week&apos;s roast</span>
             </p>
             <h1 className="display words mt-6 text-[2.9rem] text-cream sm:text-7xl lg:text-[5.5rem] [@media(max-height:520px)]:text-5xl">
               <Words text="Roasted on Friday." />
