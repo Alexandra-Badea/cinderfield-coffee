@@ -9,7 +9,7 @@ import { filterProducts, flavourOptions, hrefWith, parseQuery, roastOptions, typ
 
 export const metadata: Metadata = {
   title: "Shop coffee",
-  description: "Single origins, blends and decaf, roasted every Tuesday. Filter by roast and flavour to find your next bag.",
+  description: "Single origins, blends and decaf, roasted every Friday. Filter by roast and flavour to find your next bag.",
 };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -19,7 +19,7 @@ export default function ShopPage({ searchParams }: { searchParams: SP }) {
     <div className="container-x pb-8 pt-12 md:pt-16">
       <header className="max-w-2xl">
         <h1 className="text-5xl md:text-6xl">All our coffee</h1>
-        <p className="mt-4 text-lg text-roast">Every coffee is roasted to order on Tuesday. Pick a roast and a flavour, or search for an origin or tasting note.</p>
+        <p className="mt-4 text-lg text-roast">Every coffee is roasted to order on Friday. Pick a roast and a flavour, or search for an origin or tasting note.</p>
       </header>
       <Suspense fallback={<ShopSkeleton />}>
         <Results searchParams={searchParams} />

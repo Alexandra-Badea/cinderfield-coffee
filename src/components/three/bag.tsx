@@ -210,8 +210,8 @@ function drawBack(product: BagProduct) {
   ctx.globalAlpha = 1;
   ctx.font = `500 15px ${f.display}`;
   spaced(ctx, -0.2);
-  ctx.fillText("Tuesday", 60, 186);
-  ctx.fillText("Saturday", 60, 228);
+  ctx.fillText("Friday", 60, 186);
+  ctx.fillText("Monday", 60, 228);
   ctx.globalAlpha = 0.6;
   ctx.font = `500 7.5px ${f.sans}`;
   spaced(ctx, 0.6);

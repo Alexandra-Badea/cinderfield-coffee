@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight, Flame, MapPin, Mountain, Sprout, Truck } from "lucide-react";
 import { BuyBox } from "@/components/buy-box";
 import { StickyBuy } from "@/components/sticky-buy";
-import { Bag3D } from "@/components/three-d";
+import { ProductMedia } from "@/components/product-media";
 import { ProductCard } from "@/components/product-card";
 import { ReviewForm } from "@/components/review-form";
 import { Stars } from "@/components/stars";
@@ -12,6 +12,7 @@ import { recipe } from "@/lib/brew";
 import { getProduct, getProducts, getRatings, getReviews } from "@/lib/catalog";
 import { grinds, hasSupabase, reviewsAreSamples, shipping, shop, siteUrl } from "@/lib/config";
 import { formatGBP } from "@/lib/pricing";
+import { deliveryLine } from "@/lib/roast-week";
 
 type Params = Promise<{ slug: string }>;
 
@@ -86,7 +87,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
             style={{ background: `radial-gradient(70% 55% at 50% 40%, ${product.art.accent}30, transparent 75%), radial-gradient(60% 45% at 85% 95%, ${product.art.accent}26, transparent 70%), var(--color-sand)` }}
           >
             <div className="grain pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-            <Bag3D product={product} />
+            <ProductMedia product={product} />
             <div className="pointer-events-none absolute left-5 top-5 flex flex-wrap gap-1.5">
               {product.isNew && <span className="rounded-full bg-ember px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">New</span>}
               {product.decaf && <span className="rounded-full bg-cream px-3 py-1 text-xs font-bold uppercase tracking-wider">Decaf</span>}
@@ -107,7 +108,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
           <h1 className="mt-3 text-5xl leading-[1.02] md:text-6xl">{product.name}</h1>
           {rating && (
             <a href="#reviews" className="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-espresso">
-              <Stars rating={rating.average} size="md" /> {rating.average.toFixed(1)} · {rating.count} {reviewsAreSamples ? "sample " : ""}review{rating.count === 1 ? "" : "s"}
+              <Stars rating={rating.average} size="md" /> {rating.average.toFixed(1)} · {rating.count} {reviewsAreSamples ? "example " : ""}review{rating.count === 1 ? "" : "s"}
             </a>
           )}
           <p className="mt-5 text-xl text-roast">{product.tagline}</p>
@@ -169,7 +170,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
               <ul className="mt-3 space-y-2 text-roast">
                 <li className="flex gap-2"><Truck className="mt-1 h-4 w-4 shrink-0 text-ember" aria-hidden="true" /> {shipping.standard.label}: {formatGBP(shipping.standard.price)}, free over {formatGBP(shop.freeShippingFrom)} ({shipping.standard.eta}).</li>
                 <li className="flex gap-2"><Truck className="mt-1 h-4 w-4 shrink-0 text-ember" aria-hidden="true" /> {shipping.express.label}: {formatGBP(shipping.express.price)} ({shipping.express.eta}).</li>
-                <li>Roasted every Tuesday and posted Wednesday. Best between 7 and 40 days after roasting.</li>
+                <li>{deliveryLine} Best between 3 and 40 days after roasting.</li>
               </ul>
             </details>
           </div>
@@ -187,7 +188,7 @@ export default async function CoffeePage({ params }: { params: Params }) {
                 <span className="font-display text-6xl">{rating.average.toFixed(1)}</span>
                 <span>
                   <Stars rating={rating.average} size="md" />
-                  <span className="mt-1 block text-sm text-muted">{rating.count} {reviewsAreSamples ? "sample " : ""}review{rating.count === 1 ? "" : "s"}</span>
+                  <span className="mt-1 block text-sm text-muted">{rating.count} {reviewsAreSamples ? "example " : ""}review{rating.count === 1 ? "" : "s"}</span>
                 </span>
               </p>
               <ul className="mt-6 space-y-1.5" aria-label="Rating breakdown">

@@ -29,7 +29,8 @@ function canDraw3D() {
   return support;
 }
 const never = () => () => {};
-const useCan3D = () => useSyncExternalStore(never, canDraw3D, () => false);
+/** False on the server, for reduced motion, data saver and browsers without WebGL */
+export const useCan3D = () => useSyncExternalStore(never, canDraw3D, () => false);
 
 export function Hero3D({ bags }: { bags: BagProduct[] }) {
   const can = useCan3D();

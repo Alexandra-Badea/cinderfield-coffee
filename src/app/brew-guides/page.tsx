@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Coffee, Droplets, Flame, Gauge, Scale, Thermometer, Timer, type LucideIcon } from "lucide-react";
-import { BagArt } from "@/components/bag-art";
+import { BagPhoto } from "@/components/bag-photo";
 import { RatioCalculator } from "@/components/ratio-calculator";
 import { recipe } from "@/lib/brew";
 import { getProducts } from "@/lib/catalog";
@@ -156,7 +156,9 @@ export default async function BrewGuidesPage() {
                   </p>
                   {pick && (
                     <Link href={`/coffee/${pick.slug}?grind=${g.id}`} className="group mt-6 flex items-center gap-4 rounded-2xl bg-sand/60 p-4 transition hover:bg-sand">
-                      <BagArt product={pick} className="h-auto w-11 shrink-0 transition group-hover:-rotate-3" />
+                      <span className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-sand/70">
+                        <BagPhoto product={pick} sizes="44px" crop="bag" />
+                      </span>
                       <span className="flex-1">
                         <span className="block text-xs text-muted">Our pick for {g.short}</span>
                         <span className="font-display text-lg">{pick.name}</span>

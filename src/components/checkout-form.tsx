@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Info, Lock } from "lucide-react";
 import { checkCode } from "@/app/actions";
-import { BagArt } from "./bag-art";
+import { BagPhoto } from "./bag-photo";
 import { useCart } from "./cart/cart-provider";
 import { buttonClass } from "./ui/button";
 import { countries, grinds, shipping } from "@/lib/config";
@@ -53,7 +53,7 @@ export function CheckoutForm() {
       });
       const data = (await res.json()) as { order?: Order; error?: string };
       if (!res.ok || !data.order) throw new Error(data.error ?? "Something went wrong.");
-      saveDemoOrder(data.order);
+      saveDemoOrder(data.order, (id) => products.get(id)?.slug);
       router.push(`/checkout/success?order=${data.order.id}`);
       clear();
     } catch (err) {
@@ -122,8 +122,10 @@ export function CheckoutForm() {
             const p = products.get(l.productId)!;
             return (
               <li key={lineKey(l)} className="flex items-center gap-3">
-                <span className="relative w-12 shrink-0 rounded-lg bg-sand/70 p-1">
-                  <BagArt product={p} className="h-auto w-full" />
+                <span className="relative h-14 w-12 shrink-0">
+                  <span className="absolute inset-0 overflow-hidden rounded-lg bg-sand/70">
+                    <BagPhoto product={p} sizes="48px" crop="bag" />
+                  </span>
                   <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-espresso px-1 text-[0.7rem] font-bold text-cream">{l.qty}</span>
                 </span>
                 <span className="min-w-0 flex-1 text-sm">

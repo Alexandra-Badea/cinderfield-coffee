@@ -29,7 +29,7 @@ export default function TermsPage() {
 
       <h2>Delivery</h2>
       <p>
-        We roast on Tuesday and post on Wednesday. Delivery times and what to do if something goes wrong are on our <Link href="/shipping">delivery &amp; returns</Link> page. Your order is your responsibility once it has been delivered to the address you gave us.
+        We roast on Friday and post the same afternoon. Orders placed by Thursday 2pm go in that Friday&apos;s roast. Delivery times and what to do if something goes wrong are on our <Link href="/shipping">delivery &amp; returns</Link> page. Your order is your responsibility once it has been delivered to the address you gave us.
       </p>
 
       <h2>Changing your mind</h2>

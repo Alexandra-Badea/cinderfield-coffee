@@ -41,11 +41,17 @@ export const shop = {
   subscriptionDiscount: 10,
   /** Shown on the help pages and in emails. Set SHOP_EMAIL to the shop's real address. */
   email: process.env.SHOP_EMAIL || "hello@cinderfield.example",
+  /**
+   * The roastery's postal address, shown in the footer and on the delivery page. Set SHOP_ADDRESS to it,
+   * with | between lines: "Unit 4, Example Yard|1 Example Street|Bristol BS1 1AA". Nothing shows until it's set.
+   */
+  address: (process.env.SHOP_ADDRESS ?? "").split(/\||\n/).map((l) => l.trim()).filter(Boolean),
 };
 
-export const shipping: Record<ShippingMethod, { label: string; price: number; eta: string }> = {
-  standard: { label: "Standard delivery", price: 395, eta: "2 to 3 working days" },
-  express: { label: "Express delivery", price: 695, eta: "Next working day" },
+/** Both post on roast day (Friday); see src/lib/roast-week.ts */
+export const shipping: Record<ShippingMethod, { label: string; price: number; eta: string; service: string }> = {
+  standard: { label: "Standard delivery", price: 395, eta: "Posted Friday, with you Monday", service: "Tracked 48" },
+  express: { label: "Express delivery", price: 695, eta: "Posted Friday, with you Saturday", service: "Tracked 24" },
 };
 
 export const sizes: Record<Size, { label: string; cups: string }> = {

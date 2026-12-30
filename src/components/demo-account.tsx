@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Info } from "lucide-react";
 import { OrdersList } from "./orders-list";
+import { DemoSubscriptions } from "./subscription-manager";
 import { buttonClass } from "./ui/button";
 import { useBrowserStore, useHydrated } from "@/lib/browser-store";
 import { demoOrders } from "@/lib/demo-orders";
@@ -15,9 +16,15 @@ export function DemoAccount() {
       <p className="flex gap-3 rounded-2xl bg-sand/70 p-4 text-roast">
         <Info className="mt-1 h-4 w-4 shrink-0 text-ember" aria-hidden="true" />
         <span>
-          Customer accounts aren&apos;t switched on for this store yet. Here are the orders placed from this browser.
+          Customer accounts aren&apos;t switched on for this store yet. Here are the orders and subscriptions started from this browser.
         </span>
       </p>
+      <section aria-labelledby="demo-subs-title">
+        <h2 id="demo-subs-title" className="text-3xl">Your subscriptions</h2>
+        <div className="mt-5">
+          <DemoSubscriptions />
+        </div>
+      </section>
       <section>
         <h2 className="text-3xl">Orders from this browser</h2>
         <div className="mt-5">

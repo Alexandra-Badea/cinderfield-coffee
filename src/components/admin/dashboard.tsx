@@ -59,7 +59,7 @@ export function Dashboard({ live, orders: initialOrders, products: initialProduc
         {[
           { icon: PoundSterling, label: "Revenue, last 30 days", value: formatGBP(stats.revenue), note: stats.prevRevenue ? `${stats.revenue >= stats.prevRevenue ? "+" : ""}${Math.round(((stats.revenue - stats.prevRevenue) / stats.prevRevenue) * 100)}% on the month before` : "First month of sales" },
           { icon: ShoppingBag, label: "Orders, last 30 days", value: String(stats.count), note: `${formatGBP(stats.aov)} average order` },
-          { icon: Flame, label: "To roast on Tuesday", value: `${stats.toRoastBags} bags`, note: `${stats.toRoastOrders} orders waiting (1kg counts as 4)` },
+          { icon: Flame, label: "To roast on Friday", value: `${stats.toRoastBags} bags`, note: `${stats.toRoastOrders} orders waiting (1kg counts as 4)` },
           { icon: RefreshCw, label: "Subscribers", value: String(stats.subs), note: "Customers with a repeat order" },
         ].map(({ icon: Icon, label, value, note }) => (
           <div key={label} className="rounded-card bg-cream p-5 shadow-soft">
@@ -90,13 +90,13 @@ export function Dashboard({ live, orders: initialOrders, products: initialProduc
                 className="group relative flex h-full flex-1 items-end"
                 aria-label={`${d.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}: ${formatGBP(d.total)}`}
               >
-                <span className={`block w-full rounded-t-md transition-colors ${hover === i ? "bg-ember" : d.date.getDay() === 2 ? "bg-roast" : "bg-roast/45"}`} style={{ height: `${Math.max(2, (d.total / max) * 100)}%` }} />
+                <span className={`block w-full rounded-t-md transition-colors ${hover === i ? "bg-ember" : d.date.getDay() === 5 ? "bg-roast" : "bg-roast/45"}`} style={{ height: `${Math.max(2, (d.total / max) * 100)}%` }} />
               </button>
             ))}
           </div>
           <div className="mt-2 flex justify-between text-xs text-muted">
             <span>{stats.days[0].date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
-            <span>Darker bars are roast days (Tuesdays)</span>
+            <span>Darker bars are roast days (Fridays)</span>
             <span>Today</span>
           </div>
         </section>

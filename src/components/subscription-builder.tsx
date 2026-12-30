@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, RefreshCw } from "lucide-react";
-import { BagArt } from "./bag-art";
+import { BagPhoto } from "./bag-photo";
 import { useCart } from "./cart/cart-provider";
 import { grinds, shipping, shop, sizes } from "@/lib/config";
 import { formatGBP, unitPrice } from "@/lib/pricing";
@@ -55,7 +55,9 @@ export function SubscriptionBuilder({ products }: { products: Product[] }) {
             {list.map((p) => (
               <label key={p.id} className={`group relative flex cursor-pointer flex-col items-start gap-2 rounded-2xl border-2 bg-cream p-3 transition min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-3 ${p.id === product.id ? "border-espresso" : "border-transparent hover:border-espresso/20"}`}>
                 <input type="radio" name="coffee" value={p.slug} checked={p.id === product.id} onChange={() => setSlug(p.slug)} className="sr-only" />
-                <BagArt product={p} className="h-auto w-10 shrink-0 transition group-hover:-rotate-3" />
+                <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-sand/70">
+                  <BagPhoto product={p} sizes="40px" crop="bag" />
+                </span>
                 <span className="min-w-0">
                   <span className="block font-display text-[1rem] leading-tight [overflow-wrap:break-word] sm:text-[1.05rem]">{p.name}</span>
                   <span className="text-xs text-muted">{p.roast[0].toUpperCase() + p.roast.slice(1)} · {formatGBP(unitPrice(p, "250g", true))}</span>
@@ -106,7 +108,9 @@ export function SubscriptionBuilder({ products }: { products: Product[] }) {
 
       <aside className="rounded-[1.75rem] bg-espresso p-7 text-cream shadow-lift lg:sticky lg:top-24" aria-live="polite">
         <div className="flex items-center gap-5">
-          <BagArt key={product.id} product={product} className="h-auto w-20 shrink-0 animate-rise drop-shadow-xl" />
+          <span key={product.id} className="relative h-24 w-20 shrink-0 animate-rise overflow-hidden rounded-xl bg-sand/70">
+            <BagPhoto product={product} sizes="80px" crop="bag" />
+          </span>
           <div>
             <p className="text-sm text-cream/60">Your subscription</p>
             <p className="font-display text-2xl leading-tight">{product.name}</p>

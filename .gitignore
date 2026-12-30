@@ -48,3 +48,7 @@ AGENTS.md
 
 # email previews made by npm run email:templates
 /email-previews
+
+# render cache for scripts/photos
+/scripts/photos/.cache
+__pycache__/

@@ -6,9 +6,8 @@ import {
   ArrowLeft, ArrowRight, Bean, Candy, Check, Cherry, Coffee, Cookie, Droplets, Flame, Flower2, Link2, Milk, Moon, RotateCcw, ShoppingBag, Shuffle, Sparkles, Timer,
   type LucideIcon,
 } from "lucide-react";
-import { BagArt } from "./bag-art";
+import { BagPhoto } from "./bag-photo";
 import { useCart } from "./cart/cart-provider";
-import { Tilt } from "./tilt";
 import { useSearch } from "@/lib/browser-store";
 import { recipe } from "@/lib/brew";
 import { grinds, shop } from "@/lib/config";
@@ -172,7 +171,7 @@ function Result({ answers, matches, onRestart, headingRef }: { answers: Answers;
     return (
       <div className="mx-auto max-w-xl text-center">
         <h2 ref={headingRef} tabIndex={-1} className="text-4xl outline-none">Everything&apos;s sold out right now</h2>
-        <p className="mt-4 text-roast">We roast again on Tuesday. Try again then?</p>
+        <p className="mt-4 text-roast">We roast again on Friday. Try again then?</p>
       </div>
     );
   }
@@ -202,12 +201,9 @@ function Result({ answers, matches, onRestart, headingRef }: { answers: Answers;
       </div>
 
       <div className="mt-12 grid items-center gap-10 rounded-[2rem] bg-cream p-6 shadow-soft sm:p-10 md:grid-cols-[0.9fr_1.1fr]">
-        <Tilt className="mx-auto w-full max-w-[16rem]" max={12}>
-          <div className="relative">
-            <div className="absolute inset-x-6 bottom-0 h-8 rounded-[50%] bg-espresso/20 blur-xl" aria-hidden="true" />
-            <BagArt product={p} className="relative h-auto w-full drop-shadow-xl" />
-          </div>
-        </Tilt>
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-[1.75rem] bg-sand/70 shadow-soft">
+          <BagPhoto product={p} sizes="288px" alt={`${p.name}, a 250g bag`} />
+        </div>
 
         <div>
           <p className="text-sm text-muted">
@@ -269,7 +265,9 @@ function Result({ answers, matches, onRestart, headingRef }: { answers: Answers;
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {others.map(({ product: o, reasons }) => (
               <Link key={o.id} href={`/coffee/${o.slug}?grind=${grind}`} className="group flex items-center gap-5 rounded-card bg-cream p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
-                <BagArt product={o} className="h-auto w-16 shrink-0 transition group-hover:rotate-[-4deg]" />
+                <span className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-sand/70">
+                  <BagPhoto product={o} sizes="64px" crop="bag" className="transition duration-500 group-hover:scale-[1.65]" />
+                </span>
                 <span className="min-w-0">
                   <span className="block font-display text-xl">{o.name}</span>
                   <span className="mt-1 block text-sm text-muted">{reasons.find((r) => r.startsWith("Tastes")) ?? reasons[0]}</span>

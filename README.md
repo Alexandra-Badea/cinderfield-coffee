@@ -1,10 +1,10 @@
 # Cinderfield Coffee Roasters
 
-A complete online shop for a small-batch coffee roaster: catalogue, bag, checkout, subscriptions, customer accounts and an admin for the owner. Built with Next.js, Supabase and Stripe, and ready to hand over to a real roastery.
+A complete online shop for a small-batch coffee roaster: catalogue, bag, checkout, subscriptions, customer accounts and an admin for the owner. Built with Next.js, Supabase and Stripe, and ready to hand over to a real roastery. Live at [cinderfield.pagesbyalexa.com](https://cinderfield.pagesbyalexa.com).
 
 ![The Cinderfield home page](docs/screenshots/home.webp)
 
-> Cinderfield is a sample brand: the coffees, prices and sample reviews are placeholders for the roaster's own. Until live Stripe keys are added, the site shows a one-line "demo store" notice with the Stripe test card, keeps itself out of search engines, and no real money changes hands.
+> Cinderfield is a sample brand: the coffees, prices, example reviews and the rendered photos are placeholders for the roaster's own. Until live Stripe keys are added, the site shows a one-line "demo store" notice with the Stripe test card, keeps itself out of search engines, and no real money changes hands.
 >
 > Built by Alexandra Badea · [Pages by Alexa](https://pagesbyalexa.com)
 
@@ -14,10 +14,13 @@ A complete online shop for a small-batch coffee roaster: catalogue, bag, checkou
 
 - Shop with search, filters (roast, type, flavour) and sorting. Filters live in the URL, so a filtered page can be shared or bookmarked.
 - A 3D home page: the week's coffees as bags you can spin with a finger or a mouse, among drifting beans and embers. Click a bag to open its page.
-- Product pages with a 3D bag to turn, tasting notes, origin details, a brew recipe for that coffee, reviews and structured data for search engines. On a phone, an "Add to bag" bar follows you down the page.
-- A slide-out bag that's saved between visits, shows how far you are from free delivery and syncs across tabs.
+- "Roasted Friday", a film you scroll through on the home page: green beans in the sack, the drum turning as they brown, the cooling tray, the bag sealed and stamped on the packing bench, and Monday's cup. Frames drawn on a canvas, with steam over the tray and the cup; phones get their own upright frames, and reduced motion gets the five scenes as stills.
+- A product photo for every coffee: the bag on an oak table, same set and light for each, its label printed with the name, origin and a "Roasted: ____" stamp.
+- Product pages with that photo and the 3D bag one tap away, tasting notes, origin details, a brew recipe for that coffee, reviews and structured data for search engines. On a phone, an "Add to bag" bar follows you down the page.
+- The delivery promise in plain words everywhere it matters (hero, product pages, footer, delivery page, emails): order by Thursday 2pm, roasted Friday, with you Monday. Roast day and cut-off live in one file, `src/lib/roast-week.ts`.
+- A slide-out bag that's saved between visits, shows how far you are from free delivery and syncs across tabs. A first visit always starts with an empty bag, and a bag left for two weeks is forgotten.
 - Discount codes: percentage off, fixed amount off, free delivery, with optional minimum spend. Try `WELCOME10`.
-- Subscriptions every 2 or 4 weeks at 10% off with free delivery, and a subscription builder that shows the price per delivery, per month and what it saves in a year.
+- Subscriptions every 2 or 4 weeks at 10% off with free delivery, and a subscription builder that shows the price per delivery, per month and what it saves in a year. The subscriptions page has the account's controls to try on an example: skip the next bag, pause for 2, 4 or 8 weeks, resume, cancel and restart, with the next roast and delivery dates updating as you go. In the demo store they work on the subscriptions you start from your browser too.
 - A coffee finder quiz: four questions score every coffee in stock and explain why the match fits. Results have their own URL.
 - Brew guides with a coffee-to-water calculator and a "fix my coffee" section.
 - Customer accounts: sign up, sign in, forgot/reset password, change name and password, order history, and subscriptions with their next delivery date. "Update card or cancel" opens Stripe's customer portal.
@@ -26,7 +29,7 @@ A complete online shop for a small-batch coffee roaster: catalogue, bag, checkou
 
 **For the owner** (`/admin`)
 
-- Dashboard: sales over 30 days, average order, how many bags to roast on Tuesday, best sellers and low stock.
+- Dashboard: sales over 30 days, average order, how many bags to roast on Friday, best sellers and low stock.
 - Orders that move from paid to roasting, shipped and delivered, with search and status filters.
 - Edit prices and stock, feature a coffee on the home page or take it off sale. The shop updates immediately.
 - Create discount codes and switch them off.
@@ -41,7 +44,7 @@ A complete online shop for a small-batch coffee roaster: catalogue, bag, checkou
 - Pages are prerendered and the catalogue is cached, then refreshed the moment an admin saves a change.
 - Accessible: real buttons and form labels, visible focus, a skip link, keyboard-friendly quiz, drawer and menu, and no animation for people who've turned motion off.
 - The 3D is three.js through React Three Fiber, loaded after the page and only where it can run: phones and laptops get a lighter scene, it pauses when scrolled out of view, and anyone with reduced motion, data saver or no WebGL gets the same bags drawn flat, so nothing is ever missing.
-- Tests for pricing and discounts, the coffee finder, and every database security rule (run against real Postgres in memory with PGlite).
+- Tests for pricing and discounts, the coffee finder, roast days and cut-offs (London time, across the clocks changing), the saved bag, the subscription controls, the example-review migration, and every database security rule (run against real Postgres in memory with PGlite).
 
 ## Screenshots
 
@@ -49,7 +52,9 @@ A complete online shop for a small-batch coffee roaster: catalogue, bag, checkou
 |---|---|
 | ![Shop with filters](docs/screenshots/shop.webp) | ![Product page](docs/screenshots/product.webp) |
 | ![The bag](docs/screenshots/bag.webp) | ![Coffee finder result](docs/screenshots/finder.webp) |
-| ![Subscription builder](docs/screenshots/subscriptions.webp) | ![Admin dashboard](docs/screenshots/admin.webp) |
+| ![Skip, pause or cancel, on the subscriptions page](docs/screenshots/subscriptions.webp) | ![Admin dashboard](docs/screenshots/admin.webp) |
+
+![Roasted Friday, the film on the home page](docs/screenshots/roast-day.webp)
 
 ![Orders in the admin](docs/screenshots/admin-orders.webp)
 
@@ -77,11 +82,12 @@ Open http://localhost:3000. With no keys, the shop runs on the catalogue in `src
 1. **Import the repository** on [vercel.com/new](https://vercel.com/new). It deploys straight away, with no database and no payments.
 2. **Add Supabase** from the project's Storage tab (Create Database → Supabase). Vercel creates the database and adds its keys to the project. The next build creates the tables and the starting coffees. For a demo store, also add `SEED_SAMPLE_REVIEWS` = `true`.
 3. **Add Stripe** from the Vercel Marketplace (or paste your own test keys as `STRIPE_SECRET_KEY`). Checkout now goes through Stripe.
-4. **Tell Supabase where the site lives.** In Supabase → Authentication → URL Configuration, set the Site URL to the shop's address and add `https://your-shop.com/**` to the redirect URLs, so confirmation and password-reset links come back to the shop.
-5. **Add the Stripe webhook** (recommended): in Stripe → Developers → Webhooks, add `https://your-shop.com/api/stripe/webhook` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `invoice.paid`, then save its signing secret as `STRIPE_WEBHOOK_SECRET` in Vercel. Orders go through without it, but subscription renewals need it.
-6. **Turn on Stripe's customer portal** (Stripe → Settings → Billing → Customer portal → Save), so customers can update their card or cancel.
-7. **Set up the emails** (see [Emails](#emails) below).
-8. **Redeploy**, create your account on the site, and make it an admin in Supabase's SQL editor:
+4. **Give it its address.** In Vercel → Settings → Domains, add the shop's domain (this one is `cinderfield.pagesbyalexa.com`, a CNAME record pointing `cinderfield` at the target Vercel shows), and set the `*.vercel.app` address to redirect to it. Emails, Stripe and social previews pick the new address up by themselves on the next deploy.
+5. **Tell Supabase where the site lives.** In Supabase → Authentication → URL Configuration, set the Site URL to the shop's address and add `https://your-shop.com/**` to the redirect URLs, so confirmation and password-reset links come back to the shop.
+6. **Add the Stripe webhook** (recommended): in Stripe → Developers → Webhooks, add `https://your-shop.com/api/stripe/webhook` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `invoice.paid`, then save its signing secret as `STRIPE_WEBHOOK_SECRET` in Vercel. Orders go through without it, but subscription renewals need it.
+7. **Turn on Stripe's customer portal** (Stripe → Settings → Billing → Customer portal → Save), so customers can update their card or cancel.
+8. **Set up the emails** (see [Emails](#emails) below).
+9. **Redeploy**, create your account on the site, and make it an admin in Supabase's SQL editor:
 
    ```sql
    update public.profiles set role = 'admin'
@@ -94,7 +100,9 @@ To try a payment, use the card `4242 4242 4242 4242` with any future date and an
 
 - Replace the coffees in `src/data/products.ts` (then `npm run db:seed-file`), or edit them in the admin.
 - Don't set `SEED_SAMPLE_REVIEWS`, so the shop starts with real reviews only.
-- Set `SHOP_EMAIL` to the shop's address and check the privacy and terms pages against the business.
+- Set `SHOP_EMAIL` to the shop's email and `SHOP_ADDRESS` to the roastery's postal address (lines separated by `|`), and check the privacy and terms pages against the business.
+- Check roast day, cut-off and delivery days in `src/lib/roast-week.ts` and `shipping` in `src/lib/config.ts` against the roaster's courier.
+- Replace the rendered photos and film frames with the roaster's own (see [scripts/photos/README.md](scripts/photos/README.md#swapping-in-real-photos)).
 - Switch on Stripe's emails for successful payments (Stripe → Settings → Customer emails), so customers get a receipt.
 - Give Supabase your own email sender (see [Emails](#emails)), since its built-in one only sends to the project's own team.
 - Add the live Stripe keys and a live webhook. The demo-store notice and the noindex tag go away on their own.
@@ -131,6 +139,7 @@ To change the design, edit `src/emails/templates.ts` and run `npm run email:temp
 | `npm run typecheck` | TypeScript, without building |
 | `npm run db:seed-file` | Rebuild `supabase/seed.sql` (and the sample reviews) from `src/data` |
 | `npm run email:templates` | Rebuild the Supabase email templates and write email previews |
+| `sh scripts/photos/run.sh` | Render the product photos and the roast-day film in Blender (see [scripts/photos/README.md](scripts/photos/README.md)) |
 
 ## Where things are
 
@@ -155,6 +164,7 @@ src/
     browser-store.ts    local storage for the bag and demo data, without effects
   proxy.ts              keeps the Supabase session fresh
 scripts/migrate.mjs     sets up and updates the database on every build
+scripts/photos/         renders the product photos and the roast-day film (Blender)
 supabase/
   migrations/           tables, security rules and the stock function
   templates/            the account emails, to paste into Supabase
@@ -166,7 +176,7 @@ supabase/
 - **Prices are in pence**, as integers, everywhere. No floating-point pennies.
 - **One pricing module** (`src/lib/pricing.ts`) is used by the bag, the checkout API and the admin, so the number a customer sees is the number they're charged.
 - **It runs with or without its services.** With no keys, the same components and pricing run on built-in data, so the shop can be previewed anywhere; Supabase and Stripe switch on as their keys appear.
-- **The bags are drawn in code** instead of photographed: the same few colours and a pattern make the flat SVG bag and the label printed on the 3D one, so a new coffee gets its own bag in both without a photo shoot.
+- **One set of colours makes every bag.** The same few colours and a pattern draw the flat SVG bag, print the 3D one and print the label on the rendered product photo, so the three always match. A new coffee gets its drawn and 3D bag straight away, and its photo from one render (or a real shoot) later.
 - **Motion that's always optional.** Scroll reveals use CSS scroll-driven animations, and everything that moves, 3D included, stands still for people who've asked for less motion.
 
 ## Not built yet
