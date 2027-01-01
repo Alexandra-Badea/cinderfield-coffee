@@ -1,25 +1,23 @@
 import type { DiscountCode, Review } from "@/lib/types";
 
-/** Sample reviews, shown when no database is connected. The database only gets them if SEED_SAMPLE_REVIEWS is set (see scripts/migrate.mjs). */
+/**
+ * Example reviews for the demo store, shown when no database is connected and labelled as examples on the
+ * site. They're written the way customers write: specific, uneven, a few with a gripe. The database only gets
+ * them if SEED_SAMPLE_REVIEWS is set (see scripts/migrate.mjs); a real shop starts with none.
+ */
 export const reviews: Review[] = [
-  { id: "r1", productId: "p-morning-field", author: "Hannah", rating: 5, body: "Our everyday coffee now. Lovely in a flat white and still good when I forget it in the cafetière.", createdAt: "2026-09-28" },
-  { id: "r2", productId: "p-morning-field", author: "Tom", rating: 4, body: "Smooth and sweet. I'd like it a touch stronger for espresso, but as filter it's spot on.", createdAt: "2026-09-12" },
-  { id: "r3", productId: "p-morning-field", author: "Priya", rating: 5, body: "Arrived two days after roasting. You can smell the difference when you open the bag.", createdAt: "2026-08-30" },
-  { id: "r4", productId: "p-night-shift", author: "Marcus", rating: 5, body: "Proper heavy espresso. Cuts through oat milk, which most coffees don't.", createdAt: "2026-10-02" },
-  { id: "r5", productId: "p-night-shift", author: "Ella", rating: 4, body: "Big chocolate, a bit of smoke. Exactly what I wanted for my moka pot.", createdAt: "2026-09-19" },
-  { id: "r6", productId: "p-pink-bourbon", author: "Jonah", rating: 5, body: "Tastes like grapes, I'm not joking. Brewed as V60 it's the best coffee I've had at home.", createdAt: "2026-10-09" },
-  { id: "r7", productId: "p-pink-bourbon", author: "Sofia", rating: 5, body: "Floral and sweet, and the rose really comes through as it cools.", createdAt: "2026-09-25" },
-  { id: "r8", productId: "p-konga", author: "Liam", rating: 5, body: "Like jasmine tea. Very delicate, needs a light hand when brewing.", createdAt: "2026-09-07" },
-  { id: "r9", productId: "p-konga", author: "Grace", rating: 4, body: "Lovely lemon notes. Too light for me with milk, perfect black.", createdAt: "2026-08-21" },
-  { id: "r10", productId: "p-guji", author: "Noah", rating: 5, body: "Blueberry muffin in a cup. My partner who 'doesn't like fruity coffee' finished the bag.", createdAt: "2026-10-05" },
-  { id: "r11", productId: "p-guji", author: "Amira", rating: 5, body: "Wild as espresso, beautiful as filter. Order before it sells out.", createdAt: "2026-09-16" },
-  { id: "r12", productId: "p-guji", author: "Ben", rating: 4, body: "Big jammy fruit. A bit much for every day but a real treat.", createdAt: "2026-09-01" },
-  { id: "r13", productId: "p-cerrado", author: "Chloe", rating: 5, body: "Chocolate biscuit is exactly right. My go-to for lattes.", createdAt: "2026-09-22" },
-  { id: "r14", productId: "p-kirinyaga", author: "Oscar", rating: 5, body: "Blackcurrant and grapefruit, so juicy. Kenyan coffee at its best.", createdAt: "2026-10-11" },
-  { id: "r15", productId: "p-huehue", author: "Maya", rating: 5, body: "Chocolate orange! Works in everything I own: espresso, Aeropress and cafetière.", createdAt: "2026-09-29" },
-  { id: "r16", productId: "p-huehue", author: "Daniel", rating: 4, body: "Balanced and sweet. A safe pick for guests who like 'normal' coffee.", createdAt: "2026-09-03" },
-  { id: "r17", productId: "p-decaf", author: "Ruth", rating: 5, body: "I can have coffee after dinner again and it actually tastes of something.", createdAt: "2026-10-04" },
-  { id: "r18", productId: "p-decaf", author: "Sam", rating: 4, body: "Nobody at work guessed it was decaf.", createdAt: "2026-09-14" },
+  { id: "r1", productId: "p-pink-bourbon", author: "Jonah", rating: 5, body: "Honestly tastes like red grapes. V60, 15g to 250g, ground a bit finer than I normally would. Best coffee I've made at home.", createdAt: "2026-12-18" },
+  { id: "r2", productId: "p-morning-field", author: "Hannah K.", rating: 5, body: "Third bag now. It's what's in the cafetière most mornings and it copes fine when I leave it brewing too long, which is often.", createdAt: "2026-12-14" },
+  { id: "r3", productId: "p-guji", author: "Noah", rating: 5, body: "My partner \"doesn't like fruity coffee\" and finished the bag before me. Big blueberry, especially on the Aeropress.", createdAt: "2026-12-08" },
+  { id: "r4", productId: "p-night-shift", author: "Marcus", rating: 5, body: "Finally an espresso that doesn't vanish in oat milk. I'm pulling 18g in, 40g out, about 28 seconds.", createdAt: "2026-12-03" },
+  { id: "r5", productId: "p-decaf", author: "Ruth", rating: 5, body: "I can have a cup after dinner again and it actually tastes of something. The box didn't fit our letterbox though, the neighbour took it in.", createdAt: "2026-12-01" },
+  { id: "r6", productId: "p-morning-field", author: "Tom", rating: 4, body: "Good in a flat white. Straight through my Gaggia it's a bit soft for me, so I've gone over to Night Shift for espresso.", createdAt: "2026-11-30" },
+  { id: "r7", productId: "p-cerrado", author: "Chloe", rating: 5, body: "Tastes like chocolate digestives, in a good way. My go-to for lattes now.", createdAt: "2026-11-23" },
+  { id: "r8", productId: "p-pink-bourbon", author: "Sofia", rating: 4, body: "Lovely and floral once it cools down a bit. £12.50 a bag is a treat price for me though, not an every-week one.", createdAt: "2026-11-16" },
+  { id: "r9", productId: "p-morning-field", author: "Priya", rating: 5, body: "Ordered on a Wednesday night, came Monday like it said. Stamped roasted Friday and you can smell it the second you cut the bag open.", createdAt: "2026-11-09" },
+  { id: "r10", productId: "p-guji", author: "Amira", rating: 4, body: "Wild as espresso. Took me four shots to dial in and I wasted a fair bit. As filter it was lovely straight away.", createdAt: "2026-10-28" },
+  { id: "r11", productId: "p-night-shift", author: "Ella", rating: 3, body: "Tasty but darker than I expected, a bit smoky in the moka pot. Better once I turned the heat down, so maybe that was me.", createdAt: "2026-10-21" },
+  { id: "r12", productId: "p-huehue", author: "Daniel", rating: 4, body: "A safe pick for guests who like normal coffee. Chocolate orange is fair. Nice, not life-changing.", createdAt: "2026-10-12" },
 ];
 
 /** Starting discount codes. With Supabase connected they live in the discount_codes table. */

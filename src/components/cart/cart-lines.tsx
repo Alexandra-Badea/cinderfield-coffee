@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Minus, Plus, RefreshCw, X } from "lucide-react";
-import { BagArt } from "@/components/bag-art";
+import { BagPhoto } from "@/components/bag-photo";
 import { grinds } from "@/lib/config";
 import { formatGBP, lineKey, unitPrice } from "@/lib/pricing";
 import { useCart } from "./cart-provider";
@@ -19,8 +19,8 @@ export function CartLines({ compact = false, onNavigate }: { compact?: boolean; 
         const atMax = line.qty >= p.stock;
         return (
           <li key={key} className={`flex gap-4 py-4 ${lastAdded === key ? "animate-rise" : ""}`}>
-            <Link href={`/coffee/${p.slug}`} onClick={onNavigate} className={`shrink-0 rounded-xl bg-sand/70 p-1.5 ${compact ? "w-16" : "w-20"}`}>
-              <BagArt product={p} className="h-auto w-full" />
+            <Link href={`/coffee/${p.slug}`} onClick={onNavigate} className={`relative shrink-0 overflow-hidden rounded-xl bg-sand/70 ${compact ? "h-20 w-16" : "h-24 w-20"}`} aria-label={p.name}>
+              <BagPhoto product={p} sizes="80px" crop="bag" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-start justify-between gap-3">

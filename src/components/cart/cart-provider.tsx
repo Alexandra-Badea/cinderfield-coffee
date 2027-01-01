@@ -3,12 +3,13 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { browserStore, useBrowserStore, useHydrated } from "@/lib/browser-store";
 import { lineKey } from "@/lib/pricing";
+import { CART_KEY, OLD_CART_KEYS, emptyCart, parseCart, type SavedCart } from "@/lib/saved-cart";
 import type { CartLine, Product, ShippingMethod } from "@/lib/types";
 
 /** What the cart needs to know about each coffee: enough to price it and draw its bag */
 export type CartProduct = Pick<Product, "id" | "slug" | "name" | "origin" | "price250" | "price1kg" | "stock" | "roastLevel" | "art" | "decaf">;
 
-type Saved = { lines: CartLine[]; code: string; method: ShippingMethod };
+type Saved = Omit<SavedCart, "savedAt">;
 type CartContext = Saved & {
   ready: boolean;
   count: number;
@@ -24,26 +25,27 @@ type CartContext = Saved & {
   lastAdded: string | null;
 };
 
-const KEY = "cinderfield:cart:v1";
-const empty: Saved = { lines: [], code: "", method: "standard" };
 const Ctx = createContext<CartContext | null>(null);
 
-function parse(raw: unknown): Saved {
-  const v = (raw ?? {}) as Partial<Saved>;
-  return { lines: Array.isArray(v.lines) ? v.lines : [], code: typeof v.code === "string" ? v.code : "", method: v.method === "express" ? "express" : "standard" };
-}
-
-/** The bag lives in localStorage, so it survives reloads and stays in step across tabs */
-const cart = browserStore<Saved>(KEY, empty, parse);
+/**
+ * The bag lives in localStorage, so it survives reloads and stays in step across tabs. A first visit always
+ * starts empty: bags from earlier versions of the shop are cleared, and one left for two weeks is forgotten.
+ */
+const savedBag = browserStore<SavedCart>(CART_KEY, emptyCart, (raw) => parseCart(raw, Date.now()), "local", OLD_CART_KEYS);
+const cart = {
+  ...savedBag,
+  // every change stamps the time, so a bag left alone long enough can be forgotten
+  set: (next: (prev: SavedCart) => Omit<SavedCart, "savedAt">) => savedBag.set((prev) => ({ ...next(prev), savedAt: Date.now() })),
+};
 
 export function CartProvider({ catalog, children }: { catalog: CartProduct[]; children: React.ReactNode }) {
-  const stored = useBrowserStore(cart);
+  const stored = useBrowserStore(savedBag);
   const ready = useHydrated();
   const [open, setOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
   const products = useMemo(() => new Map(catalog.map((p) => [p.id, p])), [catalog]);
   // drop lines for coffees that no longer exist
-  const saved = useMemo(() => ({ ...stored, lines: stored.lines.filter((l) => products.has(l.productId)) }), [stored, products]);
+  const saved = useMemo(() => ({ lines: stored.lines.filter((l) => products.has(l.productId)), code: stored.code, method: stored.method }), [stored, products]);
 
   const add = useCallback(
     (line: CartLine) => {
@@ -78,7 +80,7 @@ export function CartProvider({ catalog, children }: { catalog: CartProduct[]; ch
           .filter((l) => l.qty > 0),
       })),
     remove: (key) => cart.set((s) => ({ ...s, lines: s.lines.filter((l) => lineKey(l) !== key) })),
-    clear: () => cart.set(empty),
+    clear: () => cart.set(() => ({ lines: [], code: "", method: "standard" })),
     setCode: (code) => cart.set((s) => ({ ...s, code })),
     setMethod: (method) => cart.set((s) => ({ ...s, method })),
     lastAdded,

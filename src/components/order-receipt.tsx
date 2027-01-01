@@ -5,9 +5,9 @@ import type { Order } from "@/lib/types";
 
 const steps = [
   { icon: Check, t: "Order confirmed", d: "We've got it." },
-  { icon: Flame, t: "Roasting", d: "Your coffee is roasted on Tuesday." },
-  { icon: Package, t: "Packed and posted", d: "On Wednesday, with tracking." },
-  { icon: Truck, t: "Delivered", d: "Through your letterbox." },
+  { icon: Flame, t: "Roasting", d: "Your coffee is roasted on Friday." },
+  { icon: Package, t: "Packed and posted", d: "Friday afternoon, with tracking." },
+  { icon: Truck, t: "Delivered", d: "Through your letterbox, usually Monday." },
 ];
 
 export function OrderReceipt({ order }: { order: Order }) {
@@ -37,7 +37,7 @@ export function OrderReceipt({ order }: { order: Order }) {
               <br />
               {country}
             </address>
-            <p className="mt-3 text-sm text-muted">{shipping[order.shippingMethod].label}: {shipping[order.shippingMethod].eta} after posting.</p>
+            <p className="mt-3 text-sm text-muted">{shipping[order.shippingMethod].label}: {shipping[order.shippingMethod].eta.toLowerCase()}.</p>
           </div>
         )}
       </div>

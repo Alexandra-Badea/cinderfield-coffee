@@ -93,7 +93,7 @@ function layout({ site, title, preheader, body, footer = "" }: { site: string; t
 ${body}
     </td></tr>
     <tr><td style="padding:24px 24px 0;text-align:center;font-family:${sans};font-size:12px;line-height:1.7;color:${c.muted}">
-      ${footer}Cinderfield Coffee Roasters · Roasted every Tuesday, posted Wednesday<br>
+      ${footer}Cinderfield Coffee Roasters · Order by Thursday 2pm, roasted Friday, with you Monday<br>
       <a href="${site}" style="color:${c.muted}">Visit the shop</a> · <a href="${site}/account" style="color:${c.muted}">Your account</a> · <a href="${site}/privacy" style="color:${c.muted}">Privacy</a>
     </td></tr>
   </table>
@@ -120,7 +120,7 @@ export function authEmails(site = "{{ .SiteURL }}", link = "{{ .ConfirmationURL 
           button(link, "Confirm my account"),
           perks([
             ["Every order", "Track it from roast day to your door"],
-            ["Subscriptions", "Change your card or cancel in seconds"],
+            ["Subscriptions", "Skip, pause or cancel in seconds"],
             ["Faster checkout", "We remember who you are"],
           ]),
           fallbackLink(link),
@@ -180,7 +180,7 @@ function productCards(site: string, products: CardProduct[]) {
     .map(
       (pr) => `<td class="stack" valign="top" align="center" style="width:33%;padding:0 6px 14px">
   <a href="${site}/coffee/${pr.slug}" style="text-decoration:none;display:block;background:${c.paper};border-radius:22px;padding:18px 12px 16px">
-    <img src="${site}/email/bags/${pr.slug}.png" width="120" alt="" style="display:block;margin:0 auto;width:120px;height:auto;border:0">
+    <img src="${site}/email/bags/${pr.slug}.jpg" width="120" height="150" alt="" style="display:block;margin:0 auto;width:120px;height:150px;border:0;border-radius:14px">
     <p style="margin:12px 0 0;font-family:${display};font-size:17px;font-weight:600;letter-spacing:-0.3px;color:${c.espresso}">${esc(pr.name)}</p>
     <p style="margin:4px 0 0;font-family:${sans};font-size:12px;color:${c.muted}">${esc(pr.notes.slice(0, 2).join(" · "))}</p>
     <p style="margin:8px 0 0;font-family:${sans};font-size:13px;font-weight:600;color:${c.ember}">from ${money(pr.price250)}</p>
@@ -219,7 +219,7 @@ export function orderConfirmation({ site, order, slugs }: { site: string; order:
   const rows = order.lines
     .map(
       (l) => `<tr>
-  <td width="64" valign="middle" style="padding:10px 0">${slugs[l.productId] ? `<img src="${site}/email/bags/${slugs[l.productId]}.png" width="48" alt="" style="display:block;width:48px;height:auto;border:0">` : ""}</td>
+  <td width="64" valign="middle" style="padding:10px 0">${slugs[l.productId] ? `<img src="${site}/email/bags/${slugs[l.productId]}.jpg" width="48" height="60" alt="" style="display:block;width:48px;height:60px;border:0;border-radius:8px">` : ""}</td>
   <td valign="middle" style="padding:10px 8px;font-family:${sans};font-size:15px;color:${c.espresso}"><strong>${l.qty} × ${esc(l.name)}</strong><br><span style="font-size:13px;color:${c.muted}">${l.size} · ${grindLabel[l.grind] ?? l.grind}${l.every ? ` · every ${l.every} weeks` : ""}</span></td>
   <td valign="middle" align="right" style="padding:10px 0;font-family:${sans};font-size:15px;color:${c.espresso};white-space:nowrap">${money(l.unitPrice * l.qty)}</td>
 </tr>`,
@@ -237,20 +237,20 @@ export function orderConfirmation({ site, order, slugs }: { site: string; order:
     html: layout({
       site,
       title: `Order #${order.number}`,
-      preheader: `Thanks, ${first}! We'll roast your coffee on Tuesday and post it on Wednesday.`,
+      preheader: `Thanks, ${first}! We'll roast your coffee on Friday and it'll be with you on Monday.`,
       body: [
         `<p style="margin:0 0 10px;font-family:${sans};font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${c.ember}">Order #${order.number}</p>`,
         heading(`Thanks, ${esc(first)}!`, "It's on the roast list."),
-        p("We roast every Tuesday and post on Wednesday, so your coffee arrives a few days after roasting, when it tastes its best."),
-        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 8px"><tr>${step("01", "Confirmed", "We've got your order", true)}${step("02", "Roasting", "This Tuesday", false)}${step("03", "On its way", "Posted Wednesday", false)}</tr></table>`,
+        p("We roast every Friday and post the same afternoon, so your coffee arrives on Monday, three days after roasting, when it tastes its best."),
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 8px"><tr>${step("01", "Confirmed", "We've got your order", true)}${step("02", "Roasting", "This Friday", false)}${step("03", "On its way", "With you Monday", false)}</tr></table>`,
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 0;border-top:1px solid ${c.sand};border-bottom:1px solid ${c.sand}">${rows}</table>`,
         `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0">${total("Subtotal", money(order.subtotal))}${order.discount ? total(`Discount${order.code ? ` (${esc(order.code)})` : ""}`, `−${money(order.discount)}`) : ""}${total("Delivery", order.shipping ? money(order.shipping) : "Free")}${total("Total", money(order.total), true)}</table>`,
         address ? `<p style="margin:24px 0 4px;font-family:${sans};font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${c.muted}">Delivering to</p><p style="margin:0;font-family:${sans};font-size:15px;line-height:1.6;color:${c.espresso}">${address}</p>` : "",
-        subscription ? p(`<strong>Your subscription has started.</strong> The next bag comes in ${subscription.every} weeks, with free delivery. You can update your card or cancel from your account at any time.`, "margin-top:20px;background:" + c.paper + ";border-radius:16px;padding:14px 16px") : "",
+        subscription ? p(`<strong>Your subscription has started.</strong> The next bag comes in ${subscription.every} weeks, with free delivery. You can skip a bag, pause or cancel from your account at any time.`, "margin-top:20px;background:" + c.paper + ";border-radius:16px;padding:14px 16px") : "",
         button(`${site}/account`, "See your order"),
         small("Questions about your order? Just reply to this email."),
       ].join("\n"),
     }),
-    text: `Thanks, ${first}! Order #${order.number} is on the roast list.\n\n${order.lines.map((l) => `${l.qty} x ${l.name}, ${l.size}, ${grindLabel[l.grind] ?? l.grind}${l.every ? `, every ${l.every} weeks` : ""}: ${money(l.unitPrice * l.qty)}`).join("\n")}\n\nTotal: ${money(order.total)}\n\nWe roast on Tuesday and post on Wednesday. See your order: ${site}/account`,
+    text: `Thanks, ${first}! Order #${order.number} is on the roast list.\n\n${order.lines.map((l) => `${l.qty} x ${l.name}, ${l.size}, ${grindLabel[l.grind] ?? l.grind}${l.every ? `, every ${l.every} weeks` : ""}: ${money(l.unitPrice * l.qty)}`).join("\n")}\n\nTotal: ${money(order.total)}\n\nWe roast on Friday and it'll be with you on Monday. See your order: ${site}/account`,
   };
 }

@@ -38,9 +38,9 @@ const instrument = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Cinderfield Coffee Roasters | Fresh speciality coffee, roasted every Tuesday", template: "%s | Cinderfield Coffee" },
+  title: { default: "Cinderfield Coffee Roasters | Fresh speciality coffee, roasted every Friday", template: "%s | Cinderfield Coffee" },
   description:
-    "Small-batch speciality coffee, roasted every Tuesday and posted the next day. Single origins, blends and flexible subscriptions.",
+    "Small-batch speciality coffee. Order by Thursday 2pm, roasted Friday, with you Monday. Single origins, blends and subscriptions you can skip, pause or cancel.",
   openGraph: { type: "website", siteName: "Cinderfield Coffee Roasters", locale: "en_GB" },
   // a store that can't take real payments yet stays out of search results
   robots: takesRealPayments ? { index: true, follow: true } : { index: false, follow: false },

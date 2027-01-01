@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { BagArt } from "./bag-art";
+import { BagPhoto } from "./bag-photo";
 import { QuickAdd } from "./quick-add";
 import { Stars } from "./stars";
-import { Tilt } from "./tilt";
 import type { Rating } from "@/lib/catalog";
 import { formatGBP } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
@@ -11,11 +10,10 @@ export function ProductCard({ product, rating, priority = false }: { product: Pr
   const low = product.stock > 0 && product.stock <= 8;
   return (
     <article className="group relative flex flex-col">
-      <Tilt className="relative" max={7}>
-        <div className="relative overflow-hidden rounded-[2rem] bg-sand/70 px-8 pb-5 pt-9 transition-shadow duration-300 group-hover:shadow-lift" style={{ background: `radial-gradient(120% 90% at var(--gx,50%) var(--gy,30%), ${product.art.bag}66, transparent 70%), var(--color-sand)` }}>
-          <Link href={`/coffee/${product.slug}`} prefetch={priority} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-0" />
-          <BagArt product={product} className="pointer-events-none relative mx-auto h-auto w-full max-w-[220px] drop-shadow-[0_18px_22px_rgba(42,28,21,0.18)] transition-transform duration-500 [transform:translateZ(40px)] group-hover:-translate-y-1" />
-          <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-1.5">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-sand/70 transition-shadow duration-300 group-hover:shadow-lift">
+          <BagPhoto product={product} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 78vw" preload={priority} className="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <Link href={`/coffee/${product.slug}`} prefetch={priority} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-[1]" />
+          <div className="pointer-events-none absolute left-4 top-4 z-[2] flex flex-wrap gap-1.5">
             {product.isNew && <span className="rounded-full bg-ember px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">New</span>}
             {product.decaf && <span className="rounded-full bg-cream px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider">Decaf</span>}
             {low && <span className="rounded-full bg-cream px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-ember">Only {product.stock} left</span>}
@@ -24,8 +22,7 @@ export function ProductCard({ product, rating, priority = false }: { product: Pr
           <div className="absolute bottom-4 right-4 z-10">
             <QuickAdd product={product} />
           </div>
-        </div>
-      </Tilt>
+      </div>
       <div className="mt-4 flex items-start justify-between gap-3 px-1">
         <div className="min-w-0">
           <p className="text-sm text-muted">{product.origin}</p>

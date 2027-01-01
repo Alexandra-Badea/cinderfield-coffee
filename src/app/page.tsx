@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Candy, Cherry, Cookie, Flower2, Leaf, PackageCheck, Sprout, Timer, Truck, Flame } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Candy, Cherry, Cookie, Flower2, Leaf } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
+import { RoastFilm } from "@/components/roast-film";
 import { Stars } from "@/components/stars";
 import { Hero3D } from "@/components/three-d";
 import { buttonClass } from "@/components/ui/button";
 import { getProducts, getRatings, getReviews } from "@/lib/catalog";
 import { reviewsAreSamples, shop } from "@/lib/config";
 import { formatGBP } from "@/lib/pricing";
+import { roastWeek } from "@/lib/roast-week";
 
-const promises = ["Roasted Tuesday, posted Wednesday", `Free UK delivery over ${formatGBP(shop.freeShippingFrom)}`, "Home-compostable bags", "Change or cancel subscriptions anytime", "Above-Fairtrade prices for farmers"];
+const promises = [`Order by ${roastWeek.cutoffDay} ${roastWeek.cutoffTime}, roasted ${roastWeek.roastDay}`, `Free UK delivery over ${formatGBP(shop.freeShippingFrom)}`, "Home-compostable bags", "Skip, pause or cancel subscriptions anytime", "Above-Fairtrade prices for farmers"];
 
 const flavours = [
   { key: "chocolate", label: "Chocolate & nuts", note: "Cocoa, hazelnut, brownie", icon: Cookie, tint: "#d8b48a", ink: "#3b2416" },
@@ -16,13 +18,6 @@ const flavours = [
   { key: "floral", label: "Floral & citrus", note: "Jasmine, lemon, bergamot", icon: Flower2, tint: "#f1dd8c", ink: "#4a3d06" },
   { key: "caramel", label: "Caramel & toffee", note: "Brown sugar, honey, fudge", icon: Candy, tint: "#f2b183", ink: "#5a250a" },
 ] as const;
-
-const journey = [
-  { icon: Sprout, title: "Bought direct", text: "From seven farms we visit, at prices well above Fairtrade." },
-  { icon: Flame, title: "Roasted Tuesday", text: "In 12kg batches, tasted before a single bag is filled." },
-  { icon: Timer, title: "Rested a day", text: "So the coffee settles and tastes its sweetest when it reaches you." },
-  { icon: Truck, title: "Posted Wednesday", text: "Through your letterbox by Friday, in a bag you can compost." },
-];
 
 /** Splits a line into words that rise in one after another */
 function Words({ text, from = 0 }: { text: string; from?: number }) {
@@ -38,7 +33,8 @@ export default async function Home() {
   const bySlug = new Map(products.map((p) => [p.slug, p]));
   const heroBags = ["guji-natural", "morning-field", "night-shift-espresso"].map((s) => bySlug.get(s) ?? products[0]).filter((p) => p !== undefined);
   const featured = products.filter((p) => p.featured).slice(0, 4);
-  const best = reviews.filter((r) => r.rating === 5).slice(0, 10);
+  // two reviews, side by side: the newest five-star one and the newest that isn't
+  const featuredReviews = [reviews.find((r) => r.rating === 5), reviews.find((r) => r.rating < 5)].filter((r) => r !== undefined);
   const nameOf = new Map(products.map((p) => [p.id, p]));
   // the average across every review, so the hero shows what customers actually said
   const counted = Object.values(ratings);
@@ -57,17 +53,18 @@ export default async function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-glow opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-glow" />
               </span>
-              This week&apos;s roast posts on Wednesday
+              <span className="min-[420px]:hidden">Order by {roastWeek.cutoffDay} {roastWeek.cutoffTime} for {roastWeek.roastDay}</span>
+              <span className="hidden min-[420px]:inline">Order by {roastWeek.cutoffDay} {roastWeek.cutoffTime} for this week&apos;s roast</span>
             </p>
             <h1 className="display words mt-6 text-[2.9rem] text-cream sm:text-7xl lg:text-[5.5rem] [@media(max-height:520px)]:text-5xl">
-              <Words text="Roasted on Tuesday." />
+              <Words text="Roasted on Friday." />
               <span style={{ ["--i" as string]: 3 }}>
                 <em className="accent text-glow pr-1">In your cup</em>&nbsp;
               </span>
-              <Words text="by Friday." from={4} />
+              <Words text="by Monday." from={4} />
             </h1>
             <p className="mt-5 max-w-md animate-rise text-cream/70 [animation-delay:.45s] sm:mt-6 sm:text-lg">
-              Small-batch speciality coffee, roasted every week and posted the next day, so it arrives at its sweetest. Single origins, a house blend you won&apos;t tire of, and subscriptions you control.
+              Small-batch speciality coffee, roasted on Friday and posted the same afternoon, so it lands on your doormat on Monday at its sweetest. Single origins, a house blend you won&apos;t tire of, and subscriptions you control.
             </p>
             <div className="mt-7 grid animate-rise grid-cols-2 gap-3 [animation-delay:.55s] sm:mt-8 sm:flex sm:flex-wrap">
               <Link href="/shop" className={buttonClass("primary", "lg", "px-4 sm:px-7")}>
@@ -80,7 +77,7 @@ export default async function Home() {
             <div className="mt-6 flex animate-rise flex-wrap items-center gap-x-6 gap-y-2 text-sm text-cream/60 [animation-delay:.65s] sm:mt-8">
               {reviewCount > 0 && (
                 <span className="flex items-center gap-2">
-                  <Stars rating={average} /> {average.toFixed(1)} from {reviewCount} {reviewsAreSamples ? "sample reviews" : "reviews"}
+                  <Stars rating={average} /> {average.toFixed(1)} from {reviewCount} {reviewsAreSamples ? "example reviews" : "reviews"}
                 </span>
               )}
               <span className="flex items-center gap-2">
@@ -131,6 +128,9 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* Roast day, as a film you scroll through */}
+      <RoastFilm />
 
       {/* Flavour bento */}
       <section className="container-x pt-20 md:pt-28" aria-labelledby="flavour-title">
@@ -211,70 +211,35 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* From farm to door: the real order of things */}
-      <section id="story" className="container-x scroll-mt-28 pt-20 md:pt-28" aria-labelledby="story-title">
-        <div className="reveal grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
-          <div>
-            <p className="eyebrow">Our roastery</p>
-            <h2 id="story-title" className="mt-3 text-4xl md:text-6xl">
-              From farm to your door in 48 hours of roasting
+      {/* Reviews: two of them, as people wrote them */}
+      {featuredReviews.length > 0 && (
+        <section className="container-x pt-20 md:pt-28" aria-labelledby="reviews-title">
+          <div className="reveal flex flex-wrap items-end justify-between gap-4">
+            <h2 id="reviews-title" className="text-4xl md:text-6xl">
+              From people who brew at home
             </h2>
-          </div>
-          <p className="text-lg text-roast md:pb-2">
-            Cinderfield started with a 5kg roaster in a garage and a stubborn belief that great coffee shouldn&apos;t sit in a warehouse for months. We still roast by hand, one small batch at a time.
-          </p>
-        </div>
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {journey.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="reveal group relative overflow-hidden rounded-[2rem] bg-cream p-7 shadow-soft">
-              <span className="display absolute -right-2 -top-6 text-[7rem] text-espresso/[0.05]" aria-hidden="true">
-                0{i + 1}
-              </span>
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ember/10 text-ember transition group-hover:rotate-[-8deg]">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-6 font-display text-2xl font-semibold tracking-[-0.03em]">{title}</p>
-              <p className="mt-2 text-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-8 flex items-center gap-2 text-sm text-muted">
-          <PackageCheck className="h-4 w-4 text-sage" aria-hidden="true" /> Home-compostable bags and recycled paper tape.
-        </p>
-      </section>
-
-      {/* Reviews, drifting past */}
-      {best.length > 0 && (
-        <section className="pt-20 md:pt-28" aria-labelledby="reviews-title">
-          <div className="container-x reveal flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 id="reviews-title" className="text-4xl md:text-6xl">
-                From people who brew at home
-              </h2>
-            </div>
             {reviewCount > 0 && (
               <p className="flex items-center gap-2 text-muted">
-                <Stars rating={average} size="md" /> <span className="font-semibold text-espresso">{average.toFixed(1)}</span> from {reviewCount} {reviewsAreSamples ? "sample reviews" : "reviews"}
+                <Stars rating={average} size="md" /> <span className="font-semibold text-espresso">{average.toFixed(1)}</span> from {reviewCount} reviews
               </p>
             )}
           </div>
-          {/* with motion turned off the reviews stand still as a row you can swipe or scroll */}
-          <div className="group mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)] motion-reduce:snap-x motion-reduce:snap-mandatory motion-reduce:overflow-x-auto motion-reduce:pb-4 motion-reduce:[mask-image:none]">
-            <ul className="flex w-max animate-marquee gap-5 pr-5 [animation-duration:60s] group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:px-5">
-              {[...best, ...best].map((r, i) => (
-                <li key={`${r.id}-${i}`} aria-hidden={i >= best.length} className={`flex w-[300px] shrink-0 snap-start flex-col rounded-[1.75rem] bg-cream p-6 shadow-soft sm:w-[22.5rem] ${i >= best.length ? "motion-reduce:hidden" : ""}`}>
-                  <Stars rating={r.rating} />
-                  <blockquote className="mt-4 flex-1 text-lg leading-snug">&ldquo;{r.body}&rdquo;</blockquote>
-                  <p className="mt-5 text-sm text-muted">
-                    <span className="font-semibold text-espresso">{r.author}</span> on{" "}
-                    <Link href={`/coffee/${nameOf.get(r.productId)?.slug}`} tabIndex={i >= best.length ? -1 : undefined} className="underline decoration-line underline-offset-2 hover:text-ember">
-                      {nameOf.get(r.productId)?.name}
-                    </Link>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {featuredReviews.map((r) => (
+              <li key={r.id} className="reveal flex flex-col rounded-[1.75rem] bg-cream p-7 shadow-soft">
+                <Stars rating={r.rating} />
+                <blockquote className="mt-4 flex-1 text-lg leading-snug">&ldquo;{r.body}&rdquo;</blockquote>
+                <p className="mt-5 text-sm text-muted">
+                  <span className="font-semibold text-espresso">{r.author}</span> on{" "}
+                  <Link href={`/coffee/${nameOf.get(r.productId)?.slug}`} className="underline decoration-line underline-offset-2 hover:text-ember">
+                    {nameOf.get(r.productId)?.name}
+                  </Link>
+                  , {new Date(r.createdAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {reviewsAreSamples && <p className="mt-4 text-xs text-muted">Example reviews, written for this demo shop. A real shop starts with its own.</p>}
         </section>
       )}
     </>

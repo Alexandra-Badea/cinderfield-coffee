@@ -6,6 +6,7 @@ import { useCart } from "./cart/cart-provider";
 import { useSearch } from "@/lib/browser-store";
 import { grinds, shop, sizes } from "@/lib/config";
 import { formatGBP, unitPrice } from "@/lib/pricing";
+import { deliveryLine } from "@/lib/roast-week";
 import type { Every, Grind, Product, Size } from "@/lib/types";
 
 const grindOrder: Grind[] = ["whole", "espresso", "moka", "filter", "cafetiere"];
@@ -130,7 +131,7 @@ export function BuyBox({ product }: { product: Product }) {
           ? "Sold out for now. We roast it again next week."
           : product.stock <= 8
             ? `Only ${product.stock} bags left from this week's roast.`
-            : "In stock: roasted Tuesday, posted Wednesday."}
+            : `In stock. ${deliveryLine}`}
       </p>
     </div>
   );

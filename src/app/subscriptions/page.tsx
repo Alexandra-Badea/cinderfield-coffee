@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { CalendarClock, Flame, PackageOpen, PiggyBank, RefreshCw, SlidersHorizontal, Truck } from "lucide-react";
+import { CalendarClock, Coffee, Flame, PiggyBank, RefreshCw, SlidersHorizontal, Truck } from "lucide-react";
 import { SubscriptionBuilder } from "@/components/subscription-builder";
+import { SubscriptionPreview } from "@/components/subscription-manager";
 import { getProducts } from "@/lib/catalog";
 import { shop } from "@/lib/config";
 
@@ -12,21 +13,22 @@ export const metadata: Metadata = {
 const perks = [
   { icon: PiggyBank, t: `${shop.subscriptionDiscount}% off every bag`, d: "For as long as you subscribe." },
   { icon: Truck, t: "Free delivery", d: "On every order, whatever the size." },
-  { icon: SlidersHorizontal, t: "Change or cancel", d: "Any time, from your account." },
+  { icon: SlidersHorizontal, t: "Skip, pause or cancel", d: "Any time, from your account, in two taps." },
 ];
 
 const timeline = [
-  { icon: CalendarClock, t: "Today", d: "Choose your coffee and how often. You pay for the first bag now." },
-  { icon: Flame, t: "Tuesday", d: "We roast your coffee in a small batch, with everyone else's." },
-  { icon: PackageOpen, t: "Wednesday", d: "Packed in a letterbox-friendly box and posted first class." },
-  { icon: RefreshCw, t: "Then, every 2 or 4 weeks", d: "We roast and post your next bag automatically, with a receipt each time." },
+  { icon: CalendarClock, t: "By Thursday 2pm", d: "Choose your coffee and how often. You pay for the first bag now." },
+  { icon: Flame, t: "Friday", d: "We roast it in a small batch and post it that afternoon, in a letterbox-friendly box." },
+  { icon: Coffee, t: "Monday", d: "It's on your doormat, three days rested, which is when it tastes best." },
+  { icon: RefreshCw, t: "Then, every 2 or 4 weeks", d: "The next bag comes the same way, with a receipt each time. Skip one whenever you like." },
 ];
 
 const faqs = [
   { q: "When am I charged?", a: "Your first bag is paid at checkout. After that, your card is charged every 2 or 4 weeks from that day, just before the next roast. No fees and no minimum term." },
-  { q: "Can I change my coffee or how often it comes?", a: "Yes. Email us before Monday night and we'll switch the next delivery to any coffee in the shop, or change the size, grind or frequency." },
-  { q: "How do I update my card or cancel?", a: "From your account: Manage subscription opens a secure page from Stripe, our payment provider, where you can update your card or cancel in a couple of clicks. No phone calls, no forms." },
-  { q: "What if I'm away?", a: "Email us the dates and we'll pause your deliveries until you're back." },
+  { q: "Can I skip a bag, pause or cancel?", a: "Yes, yourself, from your account, as in the example above. Anything you change by Thursday 2pm counts for that Friday's roast. No phone calls, no forms, no fees." },
+  { q: "Can I change my coffee or how often it comes?", a: "Yes. Email us by Thursday 2pm and we'll switch the next delivery to any coffee in the shop, or change the size, grind or frequency." },
+  { q: "How do I update my card?", a: "From your account: it opens a secure page from Stripe, our payment provider, where you can change your card in a couple of clicks." },
+  { q: "What if I'm away?", a: "Pause your subscription for 2, 4 or 8 weeks from your account. It starts again by itself, or you can resume it sooner." },
   { q: "Can I give a subscription as a gift?", a: "Gift subscriptions of 3, 6 or 12 deliveries are coming soon. Until then, you can send any order to a different address at checkout." },
 ];
 
@@ -57,6 +59,16 @@ export default async function SubscriptionsPage() {
       <section className="container-x" aria-labelledby="build-title">
         <h2 id="build-title" className="mb-8 text-3xl md:text-4xl">Build your subscription</h2>
         <SubscriptionBuilder products={products} />
+      </section>
+
+      <section className="container-x grid gap-10 pt-24 md:pt-32 lg:grid-cols-[1fr_1.3fr] lg:items-center" aria-labelledby="controls-title">
+        <div>
+          <h2 id="controls-title" className="text-3xl md:text-4xl">Skip, pause or cancel in two taps</h2>
+          <p className="mt-4 max-w-md text-lg text-roast">
+            Away for a fortnight? Still got half a bag? This is your subscription as it appears in your account. Try the buttons: it&apos;s an example, so nothing changes.
+          </p>
+        </div>
+        <SubscriptionPreview product={products.find((p) => p.slug === "morning-field") ?? products[0]} />
       </section>
 
       <section className="container-x pt-24 md:pt-32" aria-labelledby="next-title">

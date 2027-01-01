@@ -5,6 +5,7 @@ import { CheckCircle2, Info, RefreshCw } from "lucide-react";
 import { NameForm } from "@/components/account-forms";
 import { AuthForms } from "@/components/auth-forms";
 import { DemoAccount } from "@/components/demo-account";
+import { DemoSubscriptions } from "@/components/subscription-manager";
 import { OrdersList } from "@/components/orders-list";
 import { buttonClass } from "@/components/ui/button";
 import { hasSupabase, isLive, shop } from "@/lib/config";
@@ -122,7 +123,12 @@ async function LiveAccount({ searchParams }: { searchParams: SP }) {
             <h2 id="subs-title" className="flex items-center gap-2 text-2xl">
               <RefreshCw className="h-5 w-5 text-ember" aria-hidden="true" /> Subscriptions
             </h2>
-            {subscriptions.length ? (
+            {!isLive ? (
+              // payments aren't switched on yet: subscriptions from this browser's demo checkouts, with working controls
+              <div className="mt-5">
+                <DemoSubscriptions />
+              </div>
+            ) : subscriptions.length ? (
               <>
                 <ul className="mt-5 space-y-3">
                   {subscriptions.map((s) => (

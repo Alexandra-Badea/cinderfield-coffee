@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mark } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 import { shop } from "@/lib/config";
+import { bankHolidayLine, deliveryLine, lateLine, roastWeek } from "@/lib/roast-week";
 
 const columns = [
   {
@@ -64,6 +65,31 @@ export function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+      {/* where we are and when we roast, in plain words */}
+      <div className="container-x relative grid gap-8 border-t border-cream/10 py-10 text-sm text-cream/70 sm:grid-cols-3">
+        {shop.address.length > 0 && (
+          <div>
+            <h2 className="font-medium text-cream/60" style={{ fontFamily: "var(--font-sans)", fontStretch: "100%" }}>The roastery</h2>
+            <address className="mt-3 not-italic leading-relaxed text-cream/80">
+              {shop.address.map((l) => (
+                <span key={l} className="block">{l}</span>
+              ))}
+            </address>
+          </div>
+        )}
+        <div>
+          <h2 className="font-medium text-cream/60" style={{ fontFamily: "var(--font-sans)", fontStretch: "100%" }}>Roast day</h2>
+          <p className="mt-3 leading-relaxed text-cream/80">
+            We roast every {roastWeek.roastDay} morning and post the same afternoon, tracked.
+          </p>
+        </div>
+        <div className={shop.address.length ? "" : "sm:col-span-2"}>
+          <h2 className="font-medium text-cream/60" style={{ fontFamily: "var(--font-sans)", fontStretch: "100%" }}>Delivery</h2>
+          <p className="mt-3 leading-relaxed text-cream/80">
+            <strong className="font-semibold text-cream">{deliveryLine}</strong> {lateLine} {bankHolidayLine}
+          </p>
         </div>
       </div>
       {/* the name, as big as the page allows */}
