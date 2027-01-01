@@ -27,11 +27,16 @@ export const takesRealPayments = /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET
 /** Until the shop takes real payments its reviews are the samples in src/data, so they're labelled as such. */
 export const reviewsAreSamples = !takesRealPayments;
 
-/** The public address, for links in emails, Stripe redirects and social previews. Vercel provides one automatically. */
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
-).replace(/\/$/, "");
+/**
+ * The shop's public address. Cloudflare serves it and passes every request on to this app on Vercel
+ * (the worker in github.com/Alexandra-Badea/personal-site), so the *.vercel.app address is only the
+ * back end, and anyone who opens it is sent here (see next.config.ts). A shop at another address changes
+ * this, or sets NEXT_PUBLIC_SITE_URL.
+ */
+export const publicUrl = "https://cinderfield.pagesbyalexa.com";
+
+/** The address used for links in emails, Stripe redirects and social previews */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? publicUrl : "http://localhost:3000")).replace(/\/$/, "");
 
 export const shop = {
   name: "Cinderfield Coffee Roasters",
